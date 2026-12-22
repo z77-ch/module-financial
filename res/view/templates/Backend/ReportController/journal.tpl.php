@@ -61,7 +61,7 @@ $pdfQuery = $rangeQuery + $listQuery;
             <div class="be-list__table be-list__table--drop" style="<?= e($definition->style()) ?>">
                 <?= $this->partial('partials/listHead', ['definition' => $definition, 'state' => $state, 'action' => $action, 'keep' => $rangeQuery], 'Z77\Shared') ?>
                 <?php if ($report->entries === []): ?>
-                <p class="be-list__empty"><?= $state->isActive() ? 'Keine Buchung gefunden — die Suche gilt im gewählten Zeitraum.' : 'Keine Buchung in diesem Zeitraum.' ?></p>
+                <p class="be-list__empty"><?= $state->isActive() ? 'Keine Buchung gefunden. Die Suche gilt im gewählten Zeitraum.' : 'Keine Buchung in diesem Zeitraum.' ?></p>
                 <?php endif; ?>
                 <?php foreach ($report->entries as $entry): ?>
                 <div class="be-list__item" data-entry-id="<?= e((string) $entry->getId()) ?>">
@@ -70,7 +70,7 @@ $pdfQuery = $rangeQuery + $listQuery;
                         <label class="be-list__cell" for="<?= e($inputFor('f_date')) ?>"><strong><?= e($entry->getDate()->format('d.m.Y')) ?></strong></label>
                         <?php endif; ?>
                         <?php /* The number leads to the entry; beside it the cell opens the column's search. */ ?>
-                        <label class="be-list__cell be-list__cell--num be-list__cell--mono" for="<?= e($inputFor('f_nr')) ?>"><a href="<?= e($journalBase) ?>/detail?id=<?= e((string) $entry->getId()) ?>"><?= $entry->getNumber() ?></a></label>
+                        <label class="be-list__cell be-list__cell--mono" for="<?= e($inputFor('f_nr')) ?>"><a href="<?= e($journalBase) ?>/detail?id=<?= e((string) $entry->getId()) ?>"><?= $entry->getNumber() ?></a></label>
                         <?php if ($definition->shows('f_account')): ?><span class="be-list__cell"></span><?php endif; ?>
                         <label class="be-list__cell be-list__cell--wrap" for="<?= e($inputFor('f_text')) ?>"><strong><?= e($entry->getText()) ?></strong><?= $entry->isReversal() ? ' <span class="badge badge--warning">Storno von ' . e($entry->getReversalOf()->getFiscalYear()->getCode() . '/' . $entry->getReversalOf()->getNumber()) . '</span>' : '' ?></label>
                         <?php if ($definition->shows('vat')): ?><span class="be-list__cell" data-priority="2"></span><?php endif; ?>
